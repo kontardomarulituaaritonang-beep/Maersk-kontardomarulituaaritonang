@@ -1,6 +1,7 @@
 # Dockerfile — run Next.js (web) + Python FastAPI (AI) in one container,
 # so Delay Prediction works online on Railway.
 # Base with both Node and Python.
+# rebuild-cache 2026-12-21 (force clean build; next-env.d.ts is now committed)
 
 FROM python:3.11-slim AS builder
 
