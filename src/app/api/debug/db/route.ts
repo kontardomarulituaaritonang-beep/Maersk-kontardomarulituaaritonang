@@ -1,6 +1,10 @@
 import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
+// Force this route to run at request-time only, never during `next build`,
+// otherwise the DB call would execute at build time (with a placeholder URL).
+export const dynamic = 'force-dynamic';
+
 // Diagnostic endpoint: reports whether the DB is reachable and surfaces the real
 // error, so we can stop guessing. Never returns secrets.
 export async function GET(req: NextRequest) {
