@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anotasi Fitur — Admin Dashboard</title>
+<style>
+  body { margin:0; background:#0b1f3a; font-family:Arial,sans-serif; color:#fff; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#9db4cc; font-size:12px; margin-bottom:16px; }
+  .stage { position:relative; max-width:1100px; margin:0 auto; background:#fff; border-radius:8px; overflow:hidden; line-height:0; }
+  .stage img { width:100%; height:auto; }
+  .box { position:absolute; box-sizing:border-box; border:3px solid; box-shadow:0 0 0 2px rgba(255,255,255,.92); border-radius:6px; }
+  .tag { position:absolute; left:-1px; background:inherit; color:#fff; font-size:11px; font-weight:bold; padding:2px 6px; border-radius:4px; white-space:nowrap; font-family:Arial; line-height:1.4; }
+  .d { border-color:#f59e0b; color:#fff; } .d .tag{background:#f59e0b;}
+  .r { border-color:#dc2626; } .r .tag{background:#dc2626;}
+  .legend { max-width:1100px; margin:16px auto 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .lg { background:rgba(255,255,255,.08); border-radius:6px; padding:8px 12px; display:flex; gap:8px; align-items:center; font-size:12px; }
+  .sw { width:14px; height:14px; border-radius:3px; flex:none; }
+</style>
+</head>
+<body>
+<h1>Anotasi Fitur — Admin Dashboard</h1>
+<div class="sub">Letak fitur fokus pada halaman Dashboard. Ini tampilan anotasi, bukan aplikasi.</div>
+
+<div class="stage">
+  <img src="/annotate-dashboard.png" alt="dashboard annotated" />
+  <div class="box d" style="left:48px;top:560px;width:700px;height:400px;"><span class="tag" style="top:-22px">FR-04 DELAY PREDICTION + PRIORITY</span></div>
+  <div class="box r" style="left:48px;top:20px;width:820px;height:96px;"><span class="tag" style="top:-22px">FR-06 DASHBOARD (KPI)</span></div>
+</div>
+
+<div class="legend">
+  <div class="lg"><span class="sw" style="background:#dc2626"></span> FR-06 Shipment Dashboard (KPI)</div>
+  <div class="lg"><span class="sw" style="background:#f59e0b"></span> FR-04 Delay Prediction + Daftar Prioritas berisiko</div>
+</div>
+
+<script>
+  const img=document.querySelector('.stage img'), stage=document.querySelector('.stage');
+  function align(){ const s=img.clientWidth/1100; stage.querySelectorAll('.box').forEach(b=>{b.style.left=(parseFloat(b.style.left)*s)+'px';b.style.top=(parseFloat(b.style.top)*s)+'px';b.style.width=(parseFloat(b.style.width)*s)+'px';b.style.height=(parseFloat(b.style.height)*s)+'px'); }); }
+  align(); window.addEventListener('load',align); window.addEventListener('resize',align);
+</script>
+</body>
+</html>

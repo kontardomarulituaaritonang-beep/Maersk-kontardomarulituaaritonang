@@ -1,0 +1,205 @@
+// Intelligent Container Tracking & Delay Prediction System
+// Prisma schema following PRD section 11 (Data Model dan Database Awal)
+// SQLite backend for the academic prototype.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String // "ADMIN" | "CUSTOMER"
+  createdAt    DateTime @default(now())
+
+  customer        Customer?
+  notifications   Notification[]
+  shipmentHistory ShipmentHistory[]
+
+  @@map("users")
+}
+
+model Customer {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  companyName String
+  contactName String?
+  createdAt   DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id])
+  shipments Shipment[]
+
+  @@map("customers")
+}
+
+model Container {
+  id              Int      @id @default(autoincrement())
+  containerNumber String   @unique
+  containerType   String
+  size            String // e.g. "20", "40", "40HC"
+  createdAt       DateTime @default(now())
+
+  shipments Shipment[]
+
+  @@map("containers")
+}
+
+model Vessel {
+  id         Int      @id @default(autoincrement())
+  vesselName String
+  vesselCode String   @unique
+  avgSpeed   Float // knots
+  createdAt  DateTime @default(now())
+
+  shipments Shipment[]
+
+  @@map("vessels")
+}
+
+model Port {
+  id              Int    @id @default(autoincrement())
+  portName        String
+  country         String
+  latitude        Float
+  longitude       Float
+  congestionIndex Float // 0..1
+
+  originRoutes   Route[]    @relation("origin")
+  destRoutes     Route[]    @relation("destination")
+  shipmentOrigin Shipment[] @relation("shipOrigin")
+  shipmentDest   Shipment[] @relation("shipDest")
+
+  @@map("ports")
+}
+
+model Route {
+  id                Int      @id @default(autoincrement())
+  originPortId      Int
+  destinationPortId Int
+  routeType         String // "Suez" | "Cape of Good Hope" | "Direct"
+  distanceKm        Float
+  baseDurationDays  Float
+  createdAt         DateTime @default(now())
+
+  originPort      Port @relation("origin", fields: [originPortId], references: [id])
+  destinationPort Port @relation("destination", fields: [destinationPortId], references: [id])
+
+  shipments Shipment[]
+
+  @@index([originPortId])
+  @@index([destinationPortId])
+  @@map("routes")
+}
+
+model Shipment {
+  id                  Int       @id @default(autoincrement())
+  customerId          Int
+  containerId         Int
+  vesselId            Int
+  routeId             Int
+  bookingNumber       String    @unique
+  originPortId        Int
+  destinationPortId   Int
+  originalEta         DateTime?
+  currentEta          DateTime?
+  status              String // IN_TRANSIT | ARRIVED | DELAYED | AT_RISK | ON_TIME
+  progress            Float     @default(0) // 0..1
+  avgSpeed            Float? // current simulated speed knots
+  routeChangedCount   Int       @default(0)
+  scheduleChangeCount Int       @default(0)
+  departureTime       DateTime?
+  arrivedAt           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  customer        Customer          @relation(fields: [customerId], references: [id])
+  container       Container         @relation(fields: [containerId], references: [id])
+  vessel          Vessel            @relation(fields: [vesselId], references: [id])
+  route           Route             @relation(fields: [routeId], references: [id])
+  originPort      Port              @relation("shipOrigin", fields: [originPortId], references: [id])
+  destinationPort Port              @relation("shipDest", fields: [destinationPortId], references: [id])
+  events          ShipmentEvent[]
+  predictions     Prediction[]
+  notifications   Notification[]
+  history         ShipmentHistory[]
+
+  @@index([containerId])
+  @@index([customerId])
+  @@index([status])
+  @@map("shipments")
+}
+
+model ShipmentEvent {
+  id          Int      @id @default(autoincrement())
+  shipmentId  Int
+  eventType   String // VESSEL_DEPARTED | IN_TRANSIT | PORT_ARRIVAL | UNLOADING | DELIVERED
+  location    String?
+  latitude    Float?
+  longitude   Float?
+  eventTime   DateTime @default(now())
+  description String?
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id])
+
+  @@index([shipmentId])
+  @@map("shipment_events")
+}
+
+model Prediction {
+  id                 Int       @id @default(autoincrement())
+  shipmentId         Int
+  delayProbability   Float
+  riskLevel          String // "Low" | "Medium" | "High"
+  predictedDelayDays Float?
+  predictedEta       DateTime?
+  modelVersion       String
+  factored           String? // JSON array of top contributing factors
+  predictedAt        DateTime  @default(now())
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id])
+
+  @@index([shipmentId])
+  @@map("predictions")
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  shipmentId Int?
+  type       String // "RISK_INCREASED" | "ETA_CHANGED" | "DELAYED" | "INFO"
+  title      String
+  message    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id])
+  shipment Shipment? @relation(fields: [shipmentId], references: [id])
+
+  @@index([userId])
+  @@index([isRead])
+  @@map("notifications")
+}
+
+model ShipmentHistory {
+  id            Int      @id @default(autoincrement())
+  shipmentId    Int
+  userId        Int?
+  fieldChanged  String
+  previousValue String?
+  newValue      String?
+  reason        String?
+  createdAt     DateTime @default(now())
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id])
+  user     User?    @relation(fields: [userId], references: [id])
+
+  @@index([shipmentId])
+  @@map("shipment_history")
+}

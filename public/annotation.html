@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anotasi Fitur — Detail Shipment</title>
+<style>
+  body { margin:0; background:#0b1f3a; font-family: Arial, sans-serif; color:#fff; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#9db4cc; font-size:12px; margin-bottom:16px; }
+  .stage { position:relative; width:912px; max-width:100%; margin:0 auto; background:#fff; border-radius:8px; overflow:hidden; }
+  .stage img { display:block; width:100%; height:auto; }
+  .box { position:absolute; box-sizing:border-box; border:3px solid; box-shadow:0 0 0 2px rgba(255,255,255,.9); border-radius:6px; }
+  .tag { position:absolute; transform:translateY(calc(-100% - 6px)); left:-2px; background:inherit; color:#fff; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; white-space:nowrap; font-family:Arial; }
+  /* positions in CSS px at natural 912px width; scale down responsively */
+  .o { border-color:#2563eb; }  .o .tag{background:#2563eb;}
+  .c { border-color:#2563eb; }  .c .tag{background:#2563eb;}
+  .d { border-color:#f59e0b; }  .d .tag{background:#f59e0b;}
+  .m { border-color:#dc2626; }  .m .tag{background:#dc2626;}
+  .t { border-color:#16a34a; }  .t .tag{background:#16a34a;}
+  .h { border-color:#16a34a; }  .h .tag{background:#16a34a;}
+  .u { border-color:#9333ea; }  .u .tag{background:#9333ea;}
+  .legend { max-width:912px; margin:16px auto 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px; }
+  .lg { background:rgba(255,255,255,.08); border-radius:6px; padding:8px; display:flex; gap:8px; align-items:center; font-size:11px; }
+  .sw { width:14px; height:14px; border-radius:3px; flex:none; }
+  .scale { transform:scale(var(--s,1)); transform-origin:center; }
+</style>
+</head>
+<body>
+<h1>Anotasi Fitur — Halaman Detail Shipment</h1>
+<div class="sub">Penanda menunjukkan fitur yang dibangun sesuai PRD. Ini hanyalah anotasi gambar, bukan aplikasi.</div>
+
+<div class="stage" id="stage">
+  <img src="/annotate-shipment.png" id="img" alt="screenshot shipment" />
+
+  <div class="box o" style="left:280px;top:177px;width:189px;height:126px;"><span class="tag">FR-03 ETA Monitoring</span></div>
+  <div class="box c" style="left:485px;top:177px;width:189px;height:126px;"><span class="tag">FR-03 ETA + Deviasi</span></div>
+  <div class="box d" style="left:691px;top:177px;width:189px;height:126px;"><span class="tag">FR-04 Delay Prediction</span></div>
+  <div class="box m" style="left:280px;top:417px;width:600px;height:398px;"><span class="tag">FR-02 Tracking (Map)</span></div>
+  <div class="box t" style="left:280px;top:830px;width:600px;height:258px;"><span class="tag">FR-07 Shipment History (Events)</span></div>
+  <div class="box h" style="left:280px;top:1104px;width:600px;height:193px;"><span class="tag">FR-07 History (Audit)</span></div>
+  <div class="box u" style="left:280px;top:1313px;width:600px;height:332px;"><span class="tag">FR-09 Update Route/Schedule</span></div>
+</div>
+
+<div class="legend">
+  <div class="lg"><span class="sw" style="background:#dc2626"></span> FR-02 Container Tracking (Peta waypoint)</div>
+  <div class="lg"><span class="sw" style="background:#2563eb"></span> FR-03 ETA Monitoring (Original vs Current + Deviasi)</div>
+  <div class="lg"><span class="sw" style="background:#f59e0b"></span> FR-04 Delay Prediction (AI)</div>
+  <div class="lg"><span class="sw" style="background:#16a34a"></span> FR-07 Shipment History (Events + Audit)</div>
+  <div class="lg"><span class="sw" style="background:#9333ea"></span> FR-09 Update Route/Schedule</div>
+</div>
+
+<script>
+  // keep box positions aligned with the scaled image relative to natural width 912
+  function align(){
+    const stage = document.getElementById('stage');
+    const img = document.getElementById('img');
+    const scale = img.clientWidth / 912;
+    stage.querySelectorAll('.box').forEach(b=>{
+      const l = parseFloat(b.style.left), t = parseFloat(b.style.top), w = parseFloat(b.style.width), h = parseFloat(b.style.height);
+      b.style.left = (l*scale)+'px'; b.style.top = (t*scale)+'px'; b.style.width = (w*scale)+'px'; b.style.height=(h*scale)+'px';
+    });
+  }
+  align(); window.addEventListener('load', align); window.addEventListener('resize', align);
+</script>
+</body>
+</html>
