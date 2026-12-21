@@ -4,7 +4,6 @@
 # next
 /.next/
 /out/
-next-env.d.ts
 
 # production
 /build
@@ -24,7 +23,6 @@ yarn-debug.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # prisma / db
 /prisma/dev.db
