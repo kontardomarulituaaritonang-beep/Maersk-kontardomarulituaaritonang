@@ -47,6 +47,16 @@ function containerNumber(i) {
 }
 
 async function main() {
+  // Idempotent: if demo admin already exists, skip seeding entirely.
+  // Prevents wiping/re-seeding data on every Railway restart.
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: 'admin@maersk-demo.id' },
+  });
+  if (existingAdmin) {
+    console.log('Database already seeded. Skipping (idempotent).');
+    return;
+  }
+
   console.log('Resetting and seeding database…');
 
   // Clean in dependency order

@@ -33,8 +33,6 @@ next-env.d.ts
 # python
 __pycache__/
 *.pyc
-ai/models/*
-!ai/models/.gitkeep
 ai/venv/
 
 # runtime logs

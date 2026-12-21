@@ -160,10 +160,53 @@ See `prisma/schema.prisma` for the full model.
 
 ---
 
-## Notes & disclaimers
+## Catatan & disclaimers
 
-- All shipments, ports, events and predictions are **simulated** for academic purposes.
-- Metrics on simulated data do **not** prove real-world operational accuracy.
-- This project has no official affiliation with A.P. Moller–Maersk.
+- Semua shipment, ports, events dan predictions adalah **simulated** untuk keperluan akademik.
+- Metrik pada data simulasi **tidak** membuktikan akurasi operasional di dunia nyata.
+- Proyek ini tidak memiliki afiliasi resmi dengan A.P. Moller–Maersk.
 
-See the PRD for the full product requirements, roadmap and acceptance criteria.
+Lihat PRD untuk kebutuhan produk lengkap, roadmap dan kriteria penerimaan.
+
+---
+
+## Deploy ke Railway (termasuk fitur AI)
+
+> Aplikasi dirancang berjalan pada satu container yang menjalankan **Next.js (web)** dan **Python FastAPI (AI)** secara bersamaan, dengan database **PostgreSQL** persisten.
+
+### 1. Persiapkan database PostgreSQL
+- Di Railway, buat **PostgreSQL** (Database → New → PostgreSQL / plugin).
+- Salin **`DATABASE_URL`** dari koneksi Postgres itu. Formatnya seperti:
+  `postgresql://user:password@host:5432/dbname`
+- Biarkan Railway yang menyediakan variabel `DATABASE_URL` ke service (otomatis bila Postgres di-connect ke service app).
+
+### 2. Deploy service app
+- Hubungkan **repo GitHub** Anda ke Railway → buat service (New Service → dari repo).
+- Pastikan `railway.json` (builder `DOCKERFILE`) terdeteksi — Railway akan membangun lewat `Dockerfile`.
+
+### 3. Set environment variables di service app
+| Variabel | Nilai |
+|---|---|
+| `DATABASE_URL` | URL PostgreSQL (dari step 1) |
+| `JWT_SECRET` | string acak panjang |
+| `AI_SERVICE_URL` | `http://127.0.0.1:8001` (default, AI di container yang sama) |
+| `AI_MODEL_VERSION` | `rf_cape_v1` (default) |
+
+### 4. Start otomatis (sudah diatur `scripts/start.sh`)
+Saat container start, script akan otomatis:
+1. `prisma generate`
+2. `prisma db push` (buat skema tabel)
+3. seed data demo (idempotent — hanya jika database kosong)
+4. start AI service (FastAPI) di `127.0.0.1:8001`
+5. start Next.js di `$PORT`
+
+### 5. Akses
+- Buka URL yang diberikan Railway.
+- Login:
+  - Admin → `admin@maersk-demo.id` / `admin123`
+  - Customer → `customer1@maersk-demo.id` / `customer123`
+
+### Catatan penting
+- **Akun login otomatis dibuat** oleh seed → meski database kosong pun login berhasil.
+- **Fitur AI Delay Prediction** berjalan nyata karena AI service ikut di-deploy di container yang sama (bukan fallback).
+- Jika selama build ada peringatan soal `DATABASE_URL` placeholder, itu normal — Railway menggantinya dengan nilai asli saat runtime.
