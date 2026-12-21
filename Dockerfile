@@ -29,7 +29,7 @@ COPY ai ./ai
 COPY src ./src
 COPY public ./public
 COPY scripts ./scripts
-COPY next.config.js tsconfig.json next-env.d.ts tailwind.config.ts postcss.config.js ./
+COPY next.config.js tsconfig.json tailwind.config.ts postcss.config.js ./
 
 # Build Next.js (prisma client must be generated before build).
 # A placeholder DATABASE_URL makes `prisma generate` succeed here —
