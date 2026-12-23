@@ -165,7 +165,7 @@ export default function ShipmentDetail({ id, isAdmin }: { id: number; isAdmin: b
               Route {s.route.routeType} · {Math.round(s.route.distanceKm).toLocaleString()} km · {s.route.baseDurationDays} days
               <span className="ml-2 normal-case text-slate-400">(DEMO/SIMULATED)</span>
             </div>
-            <div className="h-64">
+            <div className="h-56 sm:h-64 lg:h-72">
               <RouteMap
                 origin={s.originPort}
                 destination={s.destinationPort}
@@ -173,10 +173,10 @@ export default function ShipmentDetail({ id, isAdmin }: { id: number; isAdmin: b
               />
             </div>
             <div className="grid grid-cols-2 gap-3 p-4 text-sm md:grid-cols-4">
-              <div><div className="text-xs text-slate-400">Origin</div><div className="font-medium">{s.originPort.portName}</div><div className="text-xs text-slate-400">{s.originPort.country} · congestion {Math.round(s.originPort.congestionIndex * 100)}%</div></div>
-              <div><div className="text-xs text-slate-400">Destination</div><div className="font-medium">{s.destinationPort.portName}</div><div className="text-xs text-slate-400">{s.destinationPort.country} · congestion {Math.round(s.destinationPort.congestionIndex * 100)}%</div></div>
-              <div><div className="text-xs text-slate-400">Progress</div><div className="font-medium">{Math.round(s.progress * 100)}%</div><div className="text-xs text-slate-400">route changes: {s.routeChangedCount}</div></div>
-              <div><div className="text-xs text-slate-400">Customer</div><div className="font-medium">{s.customer.companyName}</div><div className="text-xs text-slate-400">{s.customer.user.name}</div></div>
+              <div><div className="text-xs text-slate-400">Origin</div><div className="font-medium text-sm">{s.originPort.portName}</div><div className="text-xs text-slate-400">{s.originPort.country} · congestion {Math.round(s.originPort.congestionIndex * 100)}%</div></div>
+              <div><div className="text-xs text-slate-400">Destination</div><div className="font-medium text-sm">{s.destinationPort.portName}</div><div className="text-xs text-slate-400">{s.destinationPort.country} · congestion {Math.round(s.destinationPort.congestionIndex * 100)}%</div></div>
+              <div><div className="text-xs text-slate-400">Progress</div><div className="font-medium text-sm">{Math.round(s.progress * 100)}%</div><div className="text-xs text-slate-400">route changes: {s.routeChangedCount}</div></div>
+              <div><div className="text-xs text-slate-400">Customer</div><div className="font-medium text-sm">{s.customer.companyName}</div><div className="text-xs text-slate-400">{s.customer.user.name}</div></div>
             </div>
           </Card>
 

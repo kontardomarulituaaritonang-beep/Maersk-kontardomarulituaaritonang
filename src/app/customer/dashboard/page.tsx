@@ -49,7 +49,7 @@ export default function CustomerDashboard() {
       <h1 className="mb-1 text-xl font-bold text-navy">Welcome back</h1>
       <p className="mb-5 text-sm text-slate-500">Your shipments, ETA and notifications at a glance (FR-10).</p>
 
-      <div className="mb-5 grid grid-cols-3 gap-4">
+      <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-4"><div className="text-xs uppercase text-slate-400">Total</div><div className="text-2xl font-bold text-navy">{rows.length}</div></Card>
         <Card className="p-4"><div className="text-xs uppercase text-slate-400">In Transit / On Time</div><div className="text-2xl font-bold text-emerald-600">{inTransit}</div></Card>
         <Card className="p-4"><div className="text-xs uppercase text-slate-400">At Risk</div><div className="text-2xl font-bold text-red-600">{atRisk}</div></Card>
